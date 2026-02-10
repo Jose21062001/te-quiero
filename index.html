@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para Rosmery - José</title>
+    <title>Para Rosmery - José Marcelo</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -21,8 +21,8 @@
         }
 
         .message-box {
-            height: 300px; overflow-y: auto; margin: 20px 0; padding: 25px; background: rgba(0, 0, 0, 0.02);
-            border-radius: 15px; font-size: 17px; line-height: 1.8; color: #2c3e50; text-align: left; font-style: italic;
+            height: 320px; overflow-y: auto; margin: 20px 0; padding: 25px; background: rgba(0, 0, 0, 0.02);
+            border-radius: 15px; font-size: 16px; line-height: 1.8; color: #2c3e50; text-align: left; font-style: italic;
             scroll-behavior: smooth; position: relative;
         }
         .message-box::-webkit-scrollbar { width: 0px; }
@@ -58,16 +58,14 @@
 </head>
 <body>
     <div class="container" id="app">
-        <p>Cargando...</p>
+        <p>Cargando momento especial...</p>
     </div>
 
     <script>
-        // CONFIGURACIÓN: 14 de Febrero de 2026
         const FECHA_INICIO = new Date(2026, 1, 14, 0, 0, 0); 
         const FECHA_FIN = new Date(2026, 1, 15, 0, 0, 0);    
-        const MENSAJE = `Hola Rosmery, perdona por molestarte, pero la verdad es que en este día, pues solo quería agradecerte por los momentos hermosos y felices que me permitiste vivir a tu lado...\n\nFuiste una mujer muy especial para mí, fuiste ese alguien que me hizo conocer lo que es realmente estar enamorado y sentir lo que es el amor... Y nada, fuiste una de las cosas más bonitas que me ha pasado en la vida.\n\nDuele tanto que las cosas no hayan salido como queríamos, pero ni modo. Solo te deseo que seas muy feliz y que tengas muchos éxitos... Siempre estarás en algún pedazo de mi corazón.\n\nTe amo y te quiero mucho... Cuídate.`;
+        const MENSAJE = `Buen día, buenas tardes o buenas noches Rosmery, no se en que momento veas este mensaje.\n\nSolo quería pasar a saludarte en este día especial en honor al amor que hubo entre tu y yo, una historia que inició desde la secundaria. Ese lugar donde me enamoré de una chica que siempre veía que se la pasaba corriendo y riéndose de todo... Ese primer beso que jamás voy a olvidar, esas veces en iba hasta Bolognesi para vernos... 🥹. Una relación que siempre estuvo ahí, en las buenas y en las malas. Debo admitir que contigo sentí lo que es estar enamorado de verdad, ese amor que a veces nos saca una sonrisa y aveces duele tanto 🥺.\n\nLlegaste a convertirte en alguien muy especial para mí, alguien que quise y quiero con toda mi alma aunque a veces no lo parezca...\n\nSolo quiero decirte en este día que siempre vas a estar en algun lugar de mi corazón, por que te quiero de una manera muy especial... La verdad no se que más decirte por que no hay palabras para describir como me siento últimamente al recordarte y recordar todo lo que quise lograr contigo... 😔.\n.\n.\n.\nCuidate mucho, come bien, y que tengas muchos éxitos 😘\n\nTE QUIERO ANNABELLE.`;
 
-        // Utilidad para manejar localStorage de forma segura
         const storage = {
             get: (key) => {
                 try { return localStorage.getItem(key); } 
@@ -86,7 +84,6 @@
             const ahora = new Date();
             const tiempoApertura = storage.get('mensaje_abierto');
 
-            // Verificar si el tiempo de visualización expiró (1 hora)
             if (tiempoApertura) {
                 const tiempoTranscurrido = ahora - new Date(parseInt(tiempoApertura));
                 if (tiempoTranscurrido >= 3600000) {
@@ -95,7 +92,6 @@
                 }
             }
             
-            // Lógica de fechas
             if (ahora < FECHA_INICIO) {
                 mostrarBloqueado();
             } else if (ahora >= FECHA_FIN) {
@@ -113,9 +109,9 @@
             const app = document.getElementById('app');
             app.innerHTML = `
                 <div style="font-size: 50px;">🔒</div>
-                <h2 style="margin-top:15px; font-size: 24px;">Hola Rosmery, soy José</h2>
+                <h2 style="margin-top:15px; font-size: 24px;">Hola Rosmery</h2>
                 <p style="color:#7f8c8d; margin-top:15px; line-height: 1.5;">
-                    Te he dejado un mensaje y, si deseas,<br>lo puedes ver el 14 de febrero.
+                    He preparado un mensaje para ti.<br>Estará disponible el 14 de febrero.
                 </p>
                 <div class="countdown" id="timer-bloqueo"></div>
             `;
@@ -139,7 +135,7 @@
             document.getElementById('app').innerHTML = `
                 <div style="font-size: 50px;">⏰</div>
                 <h2 style="margin-top:15px; font-size: 24px;">El tiempo ha pasado</h2>
-                <p style="color:#7f8c8d; margin-top:15px; line-height: 1.5;">Este mensaje solo estuvo disponible el 14 de febrero.</p>
+                <p style="color:#7f8c8d; margin-top:15px; line-height: 1.5;">Este mensaje fue especial para el 14 de febrero.</p>
                 <p style="color:#95a5a6; margin-top:20px; font-size: 14px;">Cuídate mucho.</p>
             `;
         }
@@ -148,7 +144,7 @@
             document.getElementById('app').innerHTML = `
                 <div style="font-size: 50px;">⌛</div>
                 <h2 style="margin-top:15px;">El tiempo expiró</h2>
-                <p style="color:#7f8c8d; margin-top:15px; line-height: 1.5;">El mensaje ya no está disponible.</p>
+                <p style="color:#7f8c8d; margin-top:15px; line-height: 1.5;">Como te mencioné, el tiempo se lleva las palabras...</p>
             `;
         }
 
@@ -180,7 +176,7 @@
                         Los recuerdos quedarán para siempre.<br>Gracias por todo.
                     </div>
                 </div>
-                <div class="timer">Este mensaje se cerrará en: <span id="clock">1:00:00</span></div>
+                <div class="timer">Este mensaje se autodestruirá en: <span id="clock">1:00:00</span></div>
             `;
             escribirTexto();
             iniciarRelojDestruccion();
@@ -195,9 +191,9 @@
                     elemento.textContent += MENSAJE.charAt(i);
                     i++;
                     box.scrollTop = box.scrollHeight;
-                    setTimeout(escribir, 95);
+                    setTimeout(escribir, 85);
                 } else {
-                    setTimeout(quemarMensaje, 8000);
+                    setTimeout(quemarMensaje, 12000);
                 }
             }
             escribir();
@@ -213,14 +209,16 @@
         }
 
         function iniciarRelojDestruccion() {
-            const tiempoApertura = parseInt(storage.get('mensaje_abierto'));
-            const ahora = Date.now();
-            const tiempoTranscurrido = Math.floor((ahora - tiempoApertura) / 1000);
-            let tiempo = 3600 - tiempoTranscurrido; 
+            const tApertura = storage.get('mensaje_abierto');
+            if(!tApertura) return;
             
-            const clock = document.getElementById('clock');
+            const tiempoApertura = parseInt(tApertura);
             const interval = setInterval(() => {
-                tiempo--;
+                const ahora = Date.now();
+                const tiempoTranscurrido = Math.floor((ahora - tiempoApertura) / 1000);
+                let tiempo = 3600 - tiempoTranscurrido; 
+                
+                const clock = document.getElementById('clock');
                 if (tiempo <= 0) {
                     clearInterval(interval);
                     mostrarExpirado();
@@ -232,7 +230,6 @@
             }, 1000);
         }
 
-        // Ejecutar al cargar
         window.onload = iniciar;
     </script>
 </body>
