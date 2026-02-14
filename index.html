@@ -2,236 +2,157 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para Rosmery - José Marcelo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Rosmery 🫂</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Georgia', serif;
-            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
-            min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; overflow: hidden;
-        }
-        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        
-        .container {
-            background: rgba(255, 255, 255, 0.96); border-radius: 25px; padding: 40px 30px; max-width: 450px; width: 100%;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5); text-align: center; position: relative; z-index: 10;
-        }
-
-        .message-box {
-            height: 320px; overflow-y: auto; margin: 20px 0; padding: 25px; background: rgba(0, 0, 0, 0.02);
-            border-radius: 15px; font-size: 16px; line-height: 1.8; color: #2c3e50; text-align: left; font-style: italic;
-            scroll-behavior: smooth; position: relative;
-        }
-        .message-box::-webkit-scrollbar { width: 0px; }
-
-        .burning {
-            animation: burnText 3.5s forwards;
-            text-shadow: 0 0 10px #ff4500, 0 0 20px #ff0000;
-        }
-
-        @keyframes burnText {
-            0% { color: #2c3e50; filter: blur(0); }
-            30% { color: #ff4500; transform: scale(1.02); filter: blur(1px); }
-            100% { color: #555; opacity: 0; transform: translateY(-30px) rotate(3deg); filter: blur(12px); }
-        }
-
-        .ashes-message {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 85%; opacity: 0; text-align: center; transition: opacity 3.5s ease;
-            color: #2c3e50; font-weight: bold; font-style: normal;
-        }
-
-        .show-ashes { opacity: 1 !important; }
-
-        .button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;
-            padding: 15px 45px; font-size: 16px; border-radius: 50px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block;
+        /* Reset y Base */
+        * { box-sizing: border-box; }
+        body, html { 
+            height: 100%; margin: 0; padding: 0; 
+            font-family: 'Georgia', serif; overflow: hidden; 
+            background-color: #000; 
         }
         
-        .youtube-button { background: #FF0000; margin-bottom: 15px; font-size: 14px; padding: 12px 30px; }
-        .timer { font-size: 11px; color: #95a5a6; margin-top: 10px; }
-        .countdown { font-size: 20px; color: #b21f1f; font-weight: bold; margin-top: 20px; font-family: monospace; }
+        /* Pantalla de Inicio - Optimizada para Móvil */
+        #welcome-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #d32f2f 0%, #7b1d1d 100%); 
+            z-index: 100;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 30px;
+        }
+
+        #welcome-screen img {
+            width: 140px; height: 140px; /* Tamaño ideal para móvil */
+            border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.6);
+            margin-bottom: 25px; object-fit: cover; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        #welcome-screen h1 { 
+            font-size: 1.3rem; margin-bottom: 30px; 
+            font-weight: normal; line-height: 1.5; 
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3); 
+        }
+
+        .btn-ver {
+            padding: 16px 55px; font-size: 1.2rem; background: #fff; border: none;
+            border-radius: 50px; color: #7b1d1d; cursor: pointer; font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3); -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Fondo de la carta */
+        #bg-slider {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+            background-size: cover; background-position: center;
+            transition: background-image 1.5s ease-in-out;
+            filter: brightness(0.6);
+            display: none;
+        }
+
+        /* Contenedor de la Carta Adaptable */
+        .container { 
+            position: relative; display: none; justify-content: center; 
+            align-items: center; height: 100vh; width: 100%; z-index: 10; 
+            padding: 15px;
+        }
+        
+        .card {
+            background: rgba(0, 0, 0, 0.25); 
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 20px;
+            padding: 25px; width: 100%; max-width: 400px;
+            max-height: 85vh; overflow-y: auto; /* Permite scroll si el texto es largo en pantallas pequeñas */
+            color: #fff; text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h2 { color: #fff; font-size: 1.4rem; margin-bottom: 15px; text-shadow: 2px 2px 8px rgba(0,0,0,0.8); }
+        
+        #typewriter { 
+            font-size: 1.1rem; line-height: 1.6; 
+            white-space: pre-wrap; display: inline; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,1); 
+            font-weight: 500;
+        }
+
+        .cursor { display: inline-block; width: 2px; background-color: #fff; margin-left: 4px; animation: blink 0.8s infinite; }
+
+        @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+        /* Pétalos optimizados para no saturar el procesador del móvil */
+        .petal {
+            position: fixed; top: -10%; color: #ffb7b2;
+            z-index: 5; pointer-events: none; animation: fall linear forwards;
+            font-size: 20px;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
     </style>
 </head>
 <body>
-    <div class="container" id="app">
-        <p>Cargando momento especial...</p>
+
+    <div id="welcome-screen">
+        <img src="https://i.ibb.co/nM3ryYG3/images.jpg" alt="Rosmery">
+        <h1>Hola Rosmery, hoy por tu día, te he preparado un pequeño detalle... <br><br>¿Lo quieres ver?</h1>
+        <button class="btn-ver" onclick="iniciarDetalle()">Ver</button>
+    </div>
+
+    <div id="bg-slider"></div>
+
+    <div class="container" id="main-container">
+        <div class="card">
+            <h2>¡Feliz Día de la Administradora!</h2>
+            <div id="typewriter"></div><span class="cursor">|</span>
+        </div>
     </div>
 
     <script>
-        const FECHA_INICIO = new Date(2026, 1, 14, 0, 0, 0); 
-        const FECHA_FIN = new Date(2026, 1, 15, 0, 0, 0);    
-        const MENSAJE = `Buen día, buenas tardes o buenas noches Rosmery, no se en que momento veas este mensaje.\n\nSolo quería pasar a saludarte en este día especial en honor al amor que hubo entre tu y yo, una historia que inició desde la secundaria. Ese lugar donde me enamoré de una chica que siempre veía que se la pasaba corriendo y riéndose de todo... Ese primer beso que jamás voy a olvidar, esas veces en iba hasta Bolognesi para vernos... 🥹. Una relación que siempre estuvo ahí, en las buenas y en las malas. Debo admitir que contigo sentí lo que es estar enamorado de verdad, ese amor que a veces nos saca una sonrisa y aveces duele tanto 🥺.\n\nLlegaste a convertirte en alguien muy especial para mí, alguien que quise y quiero con toda mi alma aunque a veces no lo parezca...\n\nSolo quiero decirte en este día que siempre vas a estar en algun lugar de mi corazón, por que te quiero de una manera muy especial... La verdad no se que más decirte por que no hay palabras para describir como me siento últimamente al recordarte y recordar todo lo que quise lograr contigo... 😔.\n.\n.\n.\nCuidate mucho, come bien, y que tengas muchos éxitos 😘\n\nTE QUIERO ANNABELLE.`;
+        const images = [
+            'https://i.ibb.co/xKhJpc9S/FB-IMG-1771072232168.jpg',
+            'https://i.ibb.co/60ZWS3qF/FB-IMG-1771072220888.jpg',
+            'https://i.ibb.co/S7JxbCWP/FB-IMG-1771072225738.jpg'
+        ];
 
-        const storage = {
-            get: (key) => {
-                try { return localStorage.getItem(key); } 
-                catch (e) { return window['temp_' + key] || null; }
-            },
-            set: (key, val) => {
-                try { localStorage.setItem(key, val); } 
-                catch (e) { window['temp_' + key] = val; }
-            }
-        };
+        const message = "Hoy es un día muy especial, un día para homenajear a esa mujer luchadora, a quien tuve la fortuna de conocer desde la secundaria, compartir con ella su etapa de estudios y también estar ahí cuando ya empezó a trabajar. \n\nEsa mujer que siempre busca sobresalir y cumplir sus metas, y esa mujer eres tú Rosmery 🫂, mi administradora favorita. \n\nEstoy orgulloso de ti y de lo que has logrado 😚😚";
 
-        function iniciar() {
-            const app = document.getElementById('app');
-            if (!app) return;
+        const bgSlider = document.getElementById('bg-slider');
+        let imgIndex = 0;
 
-            const ahora = new Date();
-            const tiempoApertura = storage.get('mensaje_abierto');
+        function changeBackground() {
+            bgSlider.style.backgroundImage = `url('${images[imgIndex]}')`;
+            imgIndex = (imgIndex + 1) % images.length;
+        }
 
-            if (tiempoApertura) {
-                const tiempoTranscurrido = ahora - new Date(parseInt(tiempoApertura));
-                if (tiempoTranscurrido >= 3600000) {
-                    mostrarExpirado();
-                    return;
-                }
-            }
-            
-            if (ahora < FECHA_INICIO) {
-                mostrarBloqueado();
-            } else if (ahora >= FECHA_FIN) {
-                mostrarFechaExpirada();
-            } else {
-                if (tiempoApertura) {
-                    iniciarExperiencia();
-                } else {
-                    mostrarBienvenida();
-                }
+        function iniciarDetalle() {
+            document.getElementById('welcome-screen').style.display = 'none';
+            bgSlider.style.display = 'block';
+            document.getElementById('main-container').style.display = 'flex';
+            changeBackground();
+            setInterval(changeBackground, 4500); // Un poco más rápido para mantener interés
+            setInterval(createPetal, 600); // Menos pétalos para mejor rendimiento en móvil
+            setTimeout(typeWriter, 800);
+        }
+
+        let charIndex = 0;
+        function typeWriter() {
+            if (charIndex < message.length) {
+                document.getElementById('typewriter').textContent += message.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 75); // Velocidad óptima de lectura
             }
         }
 
-        function mostrarBloqueado() {
-            const app = document.getElementById('app');
-            app.innerHTML = `
-                <div style="font-size: 50px;">🔒</div>
-                <h2 style="margin-top:15px; font-size: 24px;">Hola Rosmery</h2>
-                <p style="color:#7f8c8d; margin-top:15px; line-height: 1.5;">
-                    soy Jose y te dejo este mensaje.<br>Estará disponible en.
-                </p>
-                <div class="countdown" id="timer-bloqueo"></div>
-            `;
-            const intervalo = setInterval(() => {
-                const ahora = new Date();
-                const diff = FECHA_INICIO - ahora;
-                if (diff <= 0) { 
-                    clearInterval(intervalo);
-                    location.reload(); 
-                }
-                const d = Math.floor(diff / 86400000);
-                const h = Math.floor((diff % 86400000) / 3600000);
-                const m = Math.floor((diff % 3600000) / 60000);
-                const s = Math.floor((diff % 60000) / 1000);
-                const el = document.getElementById('timer-bloqueo');
-                if(el) el.textContent = `${d}d ${h}h ${m}m ${s}s`;
-            }, 1000);
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.innerHTML = '🌸';
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            petal.style.opacity = Math.random() * 0.7 + 0.3;
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 6000);
         }
-
-        function mostrarFechaExpirada() {
-            document.getElementById('app').innerHTML = `
-                <div style="font-size: 50px;">⏰</div>
-                <h2 style="margin-top:15px; font-size: 24px;">El tiempo ha pasado</h2>
-                <p style="color:#7f8c8d; margin-top:15px; line-height: 1.5;">Este mensaje estuvo disponible el 14 de febrero.</p>
-                <p style="color:#95a5a6; margin-top:20px; font-size: 14px;">Cuídate mucho.</p>
-            `;
-        }
-
-        function mostrarExpirado() {
-            document.getElementById('app').innerHTML = `
-                <div style="font-size: 50px;">⌛</div>
-                <h2 style="margin-top:15px;">El tiempo expiró</h2>
-                <p style="color:#7f8c8d; margin-top:15px; line-height: 1.5;">...</p>
-            `;
-        }
-
-        function mostrarBienvenida() {
-            document.getElementById('app').innerHTML = `
-                <div style="font-size: 50px;">💌</div>
-                <h2 style="margin-top:15px;">Hola Rosmery, soy José</h2>
-                <p style="color:#7f8c8d; margin-top:10px;">He preparado algo para ti.</p>
-                <div style="margin-top: 30px;">
-                    <button class="button" onclick="abrirMensaje()">Abrir mensaje</button>
-                </div>
-            `;
-        }
-
-        function abrirMensaje() {
-            storage.set('mensaje_abierto', Date.now().toString());
-            iniciarExperiencia();
-        }
-
-        function iniciarExperiencia() {
-            document.getElementById('app').innerHTML = `
-                <div style="font-size: 50px;">💙</div>
-                <h2>Esta cancion es para ti</h2>
-                <a href="https://youtu.be/ue0RP3C1Brg" target="_blank" class="button youtube-button">▶️ Escuchar</a>
-                <div class="message-box" id="box">
-                    <span id="texto-mensaje"></span>
-                    <div id="ashes" class="ashes-message">
-                        <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 10px; font-style: italic;">Las palabras se las lleva el tiempo...</p>
-                        Los recuerdos quedarán para siempre.<br>Gracias por todo.
-                    </div>
-                </div>
-                <div class="timer">Este mensaje se autodestruirá en: <span id="clock">1:00:00</span></div>
-            `;
-            escribirTexto();
-            iniciarRelojDestruccion();
-        }
-
-        function escribirTexto() {
-            const elemento = document.getElementById('texto-mensaje');
-            const box = document.getElementById('box');
-            let i = 0;
-            function escribir() {
-                if (elemento && i < MENSAJE.length) {
-                    elemento.textContent += MENSAJE.charAt(i);
-                    i++;
-                    box.scrollTop = box.scrollHeight;
-                    setTimeout(escribir, 85);
-                } else {
-                    setTimeout(quemarMensaje, 12000);
-                }
-            }
-            escribir();
-        }
-
-        function quemarMensaje() {
-            const texto = document.getElementById('texto-mensaje');
-            const ashes = document.getElementById('ashes');
-            if(texto) texto.classList.add('burning');
-            setTimeout(() => {
-                if(ashes) ashes.classList.add('show-ashes');
-            }, 2500);
-        }
-
-        function iniciarRelojDestruccion() {
-            const tApertura = storage.get('mensaje_abierto');
-            if(!tApertura) return;
-            
-            const tiempoApertura = parseInt(tApertura);
-            const interval = setInterval(() => {
-                const ahora = Date.now();
-                const tiempoTranscurrido = Math.floor((ahora - tiempoApertura) / 1000);
-                let tiempo = 3600 - tiempoTranscurrido; 
-                
-                const clock = document.getElementById('clock');
-                if (tiempo <= 0) {
-                    clearInterval(interval);
-                    mostrarExpirado();
-                } else if(clock) {
-                    let m = Math.floor(tiempo / 60);
-                    let s = tiempo % 60;
-                    clock.textContent = `0:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-                }
-            }, 1000);
-        }
-
-        window.onload = iniciar;
     </script>
 </body>
 </html>
-    
